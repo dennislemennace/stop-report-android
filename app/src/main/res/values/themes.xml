@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind Compose; Compose draws the app's own Material 3 theme. -->
+    <style name="Theme.StopReport" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

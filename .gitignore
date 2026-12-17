@@ -1,0 +1,19 @@
+# Gradle and Android build output
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+# IDEs
+.idea/
+*.iml
+.DS_Store
+# Signing: the release keystore never enters the repository (docs/RELEASING.md)
+*.jks
+*.keystore
+keystore.properties
+# Kotlin compiler session data
+.kotlin/

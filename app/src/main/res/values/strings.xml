@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every string the app shows lives here, so it can be translated later
+     (docs/DECISIONS.md, R-12). English (UK). -->
+<resources>
+    <string name="app_name">Stop Report</string>
+    <string name="coming_soon">Report a problem at a bus stop to whoever is responsible for it. Coming in 2027.</string>
+</resources>
