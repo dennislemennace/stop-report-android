@@ -11,4 +11,8 @@ for f in contacts responsibility elements templates; do
   cp "$SRC/$f.json" "app/src/main/assets/stop_report/$f.json"
 done
 cp "$SRC/test_vectors.json" "app/src/test/resources/stop_report/test_vectors.json"
+mkdir -p app/src/main/assets/stop_report/stops
+for a in 440 149 140; do
+  cp "$SRC/stops/$a.json" "app/src/main/assets/stop_report/stops/$a.json"
+done
 echo "copied from $SRC at $(git -C "$WBB" rev-parse --short HEAD 2>/dev/null || echo unknown)"
