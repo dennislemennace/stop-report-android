@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Every string the app shows lives here, so it can be translated later
-     (docs/DECISIONS.md, R-12). English (UK). -->
+<!-- Every string the app shows lives here, so it can be translated later.
+     English (UK). -->
 <resources>
     <string name="app_name">Stop Report</string>
 

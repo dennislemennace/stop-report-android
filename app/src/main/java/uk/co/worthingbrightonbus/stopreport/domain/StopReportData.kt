@@ -39,8 +39,16 @@ data class Area(
     @SerialName("emergency_contact") val emergencyContact: String? = null,
 )
 
+/** A part of a stop the reporter can choose, with starter phrases for describing it in their own words. */
 @Serializable
-data class Fault(val id: String, val label: String, val help: String, val problems: List<String>)
+data class Fault(
+    val id: String,
+    val label: String,
+    val help: String,
+    val suggestions: List<String> = emptyList(),
+    /** Parts asked about together, then told apart by a follow-up question (the two lights). */
+    val group: String? = null,
+)
 
 @Serializable
 data class Stop(
@@ -56,8 +64,9 @@ data class Stop(
     val lon: Double,
 )
 
+/** A part chosen, and what the reporter wrote about it in their own words. */
 @Serializable
-data class Problem(val element: String, val problem: String, val description: String = "")
+data class Problem(val element: String, val problem: String = "", val description: String = "")
 
 @Serializable
 enum class Method {

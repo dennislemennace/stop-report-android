@@ -5,8 +5,7 @@ photos stamped with place and time. Free and open source (MIT), for Android,
 with a web version on [worthingbrightonbus.co.uk](https://worthingbrightonbus.co.uk).
 
 **Status: not ready to use.** Work started in December 2026, and the first
-screen (finding the stop) is built. The decisions so far are in
-[docs/DECISIONS.md](docs/DECISIONS.md).
+screen (finding the stop) is built.
 
 ## Why
 

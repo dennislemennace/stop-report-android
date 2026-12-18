@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** The shared cases WBB curates (test_vectors.json, R-16), which the web version passes too. */
+/** The shared cases WBB curates (test_vectors.json), which the web version passes too. */
 class RouterTest {
     @Serializable private data class Case(val id: String, val area: String, val stop: Stop, val problems: List<Problem>, val expected: List<Email>)
     @Serializable private data class Vectors(val cases: List<Case>)
@@ -43,5 +43,13 @@ class RouterTest {
         assertThrows(NotCovered::class.java) {
             router.route("East Sussex", vectors.cases.first().stop, listOf(Problem("pole", "Leaning")))
         }
+    }
+
+    @Test
+    fun theSubjectNamesThePartsNeverTheReportersWords() {
+        assertEquals("shelter", Router.partsSummary(listOf("shelter")))
+        assertEquals("shelter and seat", Router.partsSummary(listOf("shelter", "seat")))
+        assertEquals("pole, sign and timetable", Router.partsSummary(listOf("pole", "sign", "timetable")))
+        assertEquals("4 problems", Router.partsSummary(listOf("a", "b", "c", "d")))
     }
 }

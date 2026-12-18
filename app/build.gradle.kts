@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        // Under a domain the project owns, as F-Droid advises (docs/DECISIONS.md, R-11).
+        // Under a domain the project owns, as F-Droid advises.
         applicationId = "uk.co.worthingbrightonbus.stopreport"
         minSdk = 26
         targetSdk = 36

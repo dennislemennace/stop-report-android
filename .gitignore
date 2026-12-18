@@ -11,7 +11,7 @@ build/
 .idea/
 *.iml
 .DS_Store
-# Signing: the release keystore never enters the repository (docs/RELEASING.md)
+# Signing: the release keystore never enters the repository
 *.jks
 *.keystore
 keystore.properties

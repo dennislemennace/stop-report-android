@@ -1,7 +1,5 @@
 # Contributing
 
-Read [docs/DECISIONS.md](docs/DECISIONS.md) first.
-
 ## The F-Droid rule, from the first commit
 
 Stop Report will be published on F-Droid, which builds every app from source.

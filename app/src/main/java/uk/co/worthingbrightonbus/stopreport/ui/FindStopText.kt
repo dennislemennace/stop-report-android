@@ -5,7 +5,7 @@ import kotlin.math.roundToInt
 /**
  * The numbers screen 1 ("Find the stop") shows, kept apart
  * from the strings so they can be tested without Android: the words come from
- * res/values/strings.xml (R-12).
+ * res/values/strings.xml.
  */
 object FindStopText {
     /** Worse than this, the screen asks the reporter to check the stop. */

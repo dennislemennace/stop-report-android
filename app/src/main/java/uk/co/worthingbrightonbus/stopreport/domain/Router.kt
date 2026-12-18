@@ -4,8 +4,8 @@ package uk.co.worthingbrightonbus.stopreport.domain
 class NotCovered(what: String) : Exception("Stop Report does not cover $what yet")
 
 /**
- * Who to tell about each problem at a stop, grouped into one message per body
- * (decision R-16). The rules are WBB's
+ * Who to tell about each problem at a stop, grouped into one message per body.
+ * The rules are WBB's
  * responsibility.json; the same cases (test_vectors.json) are passed by the
  * web version. Pure Kotlin, tested on the JVM.
  */
@@ -43,12 +43,9 @@ class Router(
         }
     }
 
+    /** The subject names the parts this body looks after, never the reporter's words. */
     fun subject(stop: Stop, problems: List<Problem>): String {
-        val summary = if (problems.size == 1) {
-            "${problems[0].problem.lowercase()} (${part(problems[0].element)})"
-        } else {
-            "${problems.size} problems"
-        }
+        val summary = partsSummary(problems.map { part(it.element) })
         return subjectTemplate
             .replace("{problem_summary}", summary)
             .replace("{stop_name}", stop.name)
@@ -58,4 +55,13 @@ class Router(
 
     private fun part(element: String): String =
         (faults[element] ?: throw NotCovered("the part '$element'")).label.removePrefix("The ").lowercase()
+
+    companion object {
+        /** "shelter", "shelter and seat", "pole, sign and timetable"; four or more are counted. */
+        fun partsSummary(parts: List<String>): String = when {
+            parts.size >= 4 -> "${parts.size} problems"
+            parts.size == 1 -> parts[0]
+            else -> parts.dropLast(1).joinToString(", ") + " and " + parts.last()
+        }
+    }
 }
