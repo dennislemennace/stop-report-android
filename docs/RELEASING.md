@@ -3,7 +3,7 @@
 **Not yet.** This records what the first release needs, so nothing is
 discovered late.
 
-## GitHub releases (S5.1, target 30 April 2027)
+## GitHub releases (target 30 April 2027)
 - `release.yml` builds a signed APK on a version tag and attaches it with its
   SHA-256 checksum and the changelog. Obtainium can follow the releases.
 - **OWNER:**
@@ -13,7 +13,7 @@ discovered late.
 
   Losing it means every user must uninstall to update.
 
-## F-Droid (S5.2)
+## F-Droid
 - **The clock.** F-Droid's Inclusion Policy (Quality Control, item 6): an app
   "should have been actively developed for at least 6 months in public", unless
   it has proven users, its author already maintains apps on F-Droid, or it is
@@ -30,7 +30,7 @@ discovered late.
   - declare any Anti-Features: the app contacts WBB's open data files and,
     when chosen, openstreetmap.org.
 
-## Android developer verification (S5.3)
+## Android developer verification
 - Google's verification began on 30 September 2026 in four countries and
   reaches all countries "2027 and beyond", for apps on certified devices,
   including apps installed outside Google Play.
@@ -38,5 +38,5 @@ discovered late.
   suit testers.
 - For release, choose between a full account (the owner's identity tied to the
   package) and the route for registering an app on an open-source registry.
-  Read Google's guide to that route in S0. **OWNER** decides.
+  Read Google's guide to that route first. **OWNER** decides.
 - Check the current timeline at each release.

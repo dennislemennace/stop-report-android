@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Finding the stop (S2.1) against the stop lists WBB publishes, bundled in assets. */
+/** Finding the stop against the stop lists WBB publishes, bundled in assets. */
 class StopIndexTest {
     private val index = StopIndex.from(listOf("440", "149", "140").map {
         File("src/main/assets/stop_report/stops/$it.json").readText()

@@ -5,7 +5,7 @@ class NotCovered(what: String) : Exception("Stop Report does not cover $what yet
 
 /**
  * Who to tell about each problem at a stop, grouped into one message per body
- * (docs/PLAN.md, section 5.1; decision R-16). The rules are WBB's
+ * (decision R-16). The rules are WBB's
  * responsibility.json; the same cases (test_vectors.json) are passed by the
  * web version. Pure Kotlin, tested on the JVM.
  */

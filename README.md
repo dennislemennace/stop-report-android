@@ -4,9 +4,9 @@ Report a problem at a bus stop to whoever is actually responsible for it, with
 photos stamped with place and time. Free and open source (MIT), for Android,
 with a web version on [worthingbrightonbus.co.uk](https://worthingbrightonbus.co.uk).
 
-**Status: not ready to use.** This is the start of the project (December 2026):
-an empty app that builds. The plan is in [docs/PLAN.md](docs/PLAN.md) and the
-decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Status: not ready to use.** Work started in December 2026, and the first
+screen (finding the stop) is built. The decisions so far are in
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Why
 

@@ -1,7 +1,6 @@
 # Contributing
 
-Read [docs/PLAN.md](docs/PLAN.md) and [docs/DECISIONS.md](docs/DECISIONS.md)
-first.
+Read [docs/DECISIONS.md](docs/DECISIONS.md) first.
 
 ## The F-Droid rule, from the first commit
 
@@ -21,8 +20,7 @@ Stop Report will be published on F-Droid, which builds every app from source.
 
 ## Working
 
-- One task, one branch, one pull request, with the task ID from the plan
-  (`S2.4`) in the branch name and the title.
+- One change, one branch, one pull request.
 - Each new test is shown failing before it is trusted.
 - Accessibility: TalkBack labels, text that scales, 48 dp targets, and nothing
   shown by colour alone.

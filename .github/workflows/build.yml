@@ -1,5 +1,5 @@
-# Lint, unit tests and a debug build on every push and pull request
-# (docs/PLAN.md, S0.4). Release signing is a separate workflow (S5).
+# Lint, unit tests and a debug build on every push and pull request.
+# Release signing will be a separate workflow.
 name: Build
 
 on:

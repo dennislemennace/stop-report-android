@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No internet permission yet: S0 is an empty app. Each permission arrives
-     with the feature that needs it, and says why (docs/PLAN.md, section 7). -->
+<!-- Each permission arrives with the feature that needs it, and says why
+     Still no internet permission: the stops are
+     bundled with the app. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- List the stops nearest the reporter. Asked only when they tap
+         "Use my location"; one fix, never tracked, never stored or sent.
+         Coarse alone still works, with the "your location is rough" warning. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
         android:allowBackup="false"

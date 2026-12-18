@@ -1,7 +1,7 @@
 #!/bin/sh
 # Copy Stop Report's shared data from the Worthing Brighton Bus repository
 # (data/stop_report/) into the app's assets, and the shared test cases into
-# the tests. The data is curated there, never edited here (docs/PLAN.md, part A).
+# the tests. The data is curated there, never edited here.
 # usage: scripts/sync-wbb-data.sh [path to adur-worthing-bus]
 set -eu
 WBB="${1:-$HOME/adur-worthing-bus}"

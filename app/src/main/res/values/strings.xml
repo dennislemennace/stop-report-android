@@ -3,5 +3,29 @@
      (docs/DECISIONS.md, R-12). English (UK). -->
 <resources>
     <string name="app_name">Stop Report</string>
-    <string name="coming_soon">Report a problem at a bus stop to whoever is responsible for it. Coming in 2027.</string>
+
+    <!-- Screen 1, find the stop -->
+    <string name="find_title">Which stop?</string>
+    <string name="find_search_label">Search by name, street or stop code</string>
+    <string name="find_loading">Loading Sussex\'s bus stops…</string>
+    <string name="find_location_ask">Use your location to list the stops nearest you, or search above.</string>
+    <string name="find_location_unavailable">Your location isn\'t available. Search for the stop above, or try again.</string>
+    <string name="find_use_location">Use my location</string>
+    <string name="find_location_finding">Finding where you are…</string>
+    <string name="find_location_rough">Your location is rough (about %1$d m), so check the stop.</string>
+    <string name="find_nearest_heading">Nearest stops</string>
+    <string name="find_none_near">No stop with buses within a kilometre. Search for it above.</string>
+    <string name="find_no_results">No stop matches “%1$s”.</string>
+    <string name="find_stop_with_indicator">%1$s (%2$s)</string>
+    <string name="find_heading">Buses heading %1$s</string>
+    <string name="find_routes">Routes</string>
+    <plurals name="find_routes_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <string name="find_distance_m">%1$d m away</string>
+    <string name="find_distance_km">%1$.1f km away</string>
+    <string name="find_choose_label">Choose this stop</string>
+    <string name="find_chosen">You chose %1$s. Telling the right people about the problem comes next.</string>
+    <string name="find_choose_another">Choose another stop</string>
 </resources>

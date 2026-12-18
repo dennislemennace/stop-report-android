@@ -38,7 +38,7 @@ fun bearingWords(letters: String): String = BEARINGS[letters.trim().uppercase()]
 
 /**
  * Every Sussex stop with a bus (WBB's data/stop_report/stops/, bundled), for
- * finding the stop (docs/PLAN.md, S2.1): the nearest to a position, or those
+ * finding the stop: the nearest to a position, or those
  * matching a search. Works offline from the bundled files.
  */
 class StopIndex(val records: List<StopRecord>) {
