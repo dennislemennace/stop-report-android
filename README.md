@@ -34,7 +34,7 @@ It covers Sussex first (West Sussex, East Sussex, and Brighton & Hove).
 
 ## Building
 
-JDK 17 or newer and the Android SDK (platform 36):
+JDK 17 or newer and the Android SDK with compile platform 37.2 (the app targets platform 36):
 
     ./gradlew lint testDebugUnitTest assembleDebug
 

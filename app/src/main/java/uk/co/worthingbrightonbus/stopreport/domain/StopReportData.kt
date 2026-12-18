@@ -29,6 +29,8 @@ data class Rule(
     @SerialName("party_type") val partyType: String,
     val contact: String? = null,
     val fallback: String? = null,
+    /** A second recipient for the same problem: a new stop also needs the bus company's backing. */
+    @SerialName("also_to") val alsoTo: String? = null,
 )
 
 @Serializable
@@ -44,7 +46,8 @@ data class Area(
 data class Fault(
     val id: String,
     val label: String,
-    val help: String,
+    /** Requests (a new shelter, a new stop) have no help text. */
+    val help: String = "",
     val suggestions: List<String> = emptyList(),
     /** Parts asked about together, then told apart by a follow-up question (the two lights). */
     val group: String? = null,
@@ -89,7 +92,10 @@ data class Email(
 
 @Serializable private data class ContactsFile(val contacts: List<Contact>)
 @Serializable private data class ResponsibilityFile(val areas: List<Area>)
-@Serializable private data class ElementsFile(val faults: List<Fault>)
+@Serializable private data class ElementsFile(val faults: List<Fault>, val requests: List<Fault> = emptyList())
+
+/** The messages to send, and the parts Stop Report doesn't cover in this area yet (said, not refused). */
+data class RouteResult(val emails: List<Email>, val uncovered: List<String>)
 @Serializable private data class TemplatesFile(val subject: String, val body: List<String>)
 
 internal val json = Json { ignoreUnknownKeys = true }
@@ -99,6 +105,6 @@ fun routerFrom(contacts: String, responsibility: String, elements: String, templ
     Router(
         contacts = json.decodeFromString<ContactsFile>(contacts).contacts.associateBy { it.id },
         areas = json.decodeFromString<ResponsibilityFile>(responsibility).areas.associateBy { it.area },
-        faults = json.decodeFromString<ElementsFile>(elements).faults.associateBy { it.id },
+        faults = json.decodeFromString<ElementsFile>(elements).let { it.faults + it.requests }.associateBy { it.id },
         subjectTemplate = json.decodeFromString<TemplatesFile>(templates).subject,
     )

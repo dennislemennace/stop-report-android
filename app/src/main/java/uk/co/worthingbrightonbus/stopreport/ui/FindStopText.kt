@@ -28,4 +28,7 @@ object FindStopText {
     /** The routes, at most [shown] of them, and how many more there are. */
     fun routes(routes: List<String>, shown: Int = 8): Pair<String, Int> =
         routes.take(shown).joinToString(", ") to maxOf(0, routes.size - shown)
+
+    /** The code that tells a stop from its twin: its NaPTAN code, else its ATCO code. */
+    fun code(naptan: String, atco: String): String = naptan.ifBlank { atco }
 }

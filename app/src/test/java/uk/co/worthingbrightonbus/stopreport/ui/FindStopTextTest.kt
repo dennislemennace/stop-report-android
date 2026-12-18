@@ -26,4 +26,11 @@ class FindStopTextTest {
         val many = (1..11).map(Int::toString)
         assertEquals("1, 2, 3, 4, 5, 6, 7, 8" to 3, FindStopText.routes(many))
     }
+
+    @Test
+    fun everyStopShowsACodeToTellTwinStopsApart() {
+        // Two stops in Hollington share name, indicator, street, heading and route.
+        assertEquals("hstgpwma", FindStopText.code("hstgpwma", "1400HA10018"))
+        assertEquals("1400HA10019", FindStopText.code("", "1400HA10019"))
+    }
 }

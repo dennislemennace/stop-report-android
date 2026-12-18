@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 import uk.co.worthingbrightonbus.stopreport.domain.StopIndex
 import uk.co.worthingbrightonbus.stopreport.domain.StopRecord
 import uk.co.worthingbrightonbus.stopreport.ui.FindStopScreen
+import uk.co.worthingbrightonbus.stopreport.ui.FindStopText
 import uk.co.worthingbrightonbus.stopreport.ui.Whereabouts
 
 /** Find the stop. The report flow follows a chosen stop. */
@@ -97,7 +98,11 @@ private fun StopReportApp() {
     val stop = chosen
     if (stop != null) {
         Column(Modifier.padding(24.dp)) {
-            Text(stringResource(R.string.find_chosen, stop.stop.name), style = MaterialTheme.typography.bodyLarge)
+            val s = stop.stop
+            val name = if (s.indicator.isBlank()) s.name else stringResource(R.string.find_stop_with_indicator, s.name, s.indicator)
+            Text(stringResource(R.string.find_chosen, name), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.find_stop_code, FindStopText.code(s.naptan, s.atco)))
+            if (s.bearing.isNotBlank()) Text(stringResource(R.string.find_heading, s.bearing))
             TextButton(onClick = { chosen = null }) { Text(stringResource(R.string.find_choose_another)) }
         }
         return

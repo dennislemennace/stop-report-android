@@ -15,13 +15,22 @@ class Router(
     private val faults: Map<String, Fault>,
     private val subjectTemplate: String,
 ) {
-    fun route(areaName: String, stop: Stop, problems: List<Problem>): List<Email> {
+    /**
+     * The messages for these problems, and the parts with no rule here yet. A part
+     * Stop Report doesn't cover is listed, never a reason to refuse the parts it does.
+     */
+    fun route(areaName: String, stop: Stop, problems: List<Problem>): RouteResult {
         val area = areas[areaName] ?: throw NotCovered(areaName)
         val rules = area.rules.associateBy { it.element }
         // One group per body, in the order each body's first problem was chosen.
         val groups = LinkedHashMap<String, MutableList<Pair<Problem, Boolean>>>()
+        val uncovered = mutableListOf<String>()
         for (p in problems) {
-            val rule = rules[p.element] ?: throw NotCovered("'${p.element}' in $areaName")
+            val rule = rules[p.element]
+            if (rule == null) {
+                uncovered += p.element
+                continue
+            }
             val (to, ownerUnknown) = when {
                 rule.partyType == "operator" -> "operator" to false
                 rule.contact != null -> rule.contact to false
@@ -29,18 +38,21 @@ class Router(
                     (rule.partyType == "shelter_owner")
             }
             groups.getOrPut(to) { mutableListOf() }.add(p to ownerUnknown)
+            rule.alsoTo?.let { groups.getOrPut(it) { mutableListOf() }.add(p to false) }
         }
-        return groups.map { (to, chosen) ->
+        val emails = groups.map { (to, chosen) ->
             val contact = contacts[to]
+            // A blank field is no way in at all.
             val method = when {
                 to == "operator" -> Method.OPERATOR
-                contact?.email != null -> Method.EMAIL
-                contact?.webForm != null -> Method.WEB_FORM
-                contact?.phone != null -> Method.PHONE
+                !contact?.email.isNullOrBlank() -> Method.EMAIL
+                !contact?.webForm.isNullOrBlank() -> Method.WEB_FORM
+                !contact?.phone.isNullOrBlank() -> Method.PHONE
                 else -> throw NotCovered("a way to reach '$to'")
             }
             Email(to, method, chosen.map { it.first.element }, chosen.any { it.second }, subject(stop, chosen.map { it.first }))
         }
+        return RouteResult(emails, uncovered)
     }
 
     /** The subject names the parts this body looks after, never the reporter's words. */
@@ -54,9 +66,11 @@ class Router(
     }
 
     private fun part(element: String): String =
-        (faults[element] ?: throw NotCovered("the part '$element'")).label.removePrefix("The ").lowercase()
+        (faults[element] ?: throw NotCovered("the part '$element'")).label.replace(ARTICLE, "").lowercase()
 
     companion object {
+        private val ARTICLE = Regex("^(The|An|A) ")
+
         /** "shelter", "shelter and seat", "pole, sign and timetable"; four or more are counted. */
         fun partsSummary(parts: List<String>): String = when {
             parts.size >= 4 -> "${parts.size} problems"

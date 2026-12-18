@@ -89,6 +89,10 @@ private fun Nearest(whereabouts: Whereabouts, nearest: List<NearbyStop>, onUseLo
             }
             Text(stringResource(R.string.find_nearest_heading), style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() })
+            // Moved on since? The list is only as current as the last fix.
+            Button(onClick = onUseLocation, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.find_update_location))
+            }
             StopList(nearest.map { it.record to it.metres }, stringResource(R.string.find_none_near), onChoose)
         }
     }
@@ -122,6 +126,8 @@ private fun StopRow(record: StopRecord, metres: Int?, onChoose: (StopRecord) -> 
         val where = listOf(s.street, s.locality).filter { it.isNotBlank() }.distinct().joinToString(", ")
         if (where.isNotBlank()) Text(where, style = MaterialTheme.typography.bodySmall)
         if (s.bearing.isNotBlank()) Text(stringResource(R.string.find_heading, s.bearing), style = MaterialTheme.typography.bodyMedium)
+        // Twin stops can share every other detail: the code tells them apart.
+        Text(stringResource(R.string.find_stop_code, FindStopText.code(s.naptan, s.atco)), style = MaterialTheme.typography.bodySmall)
         if (routes.isNotBlank()) Text(
             if (more > 0) stringResource(R.string.find_routes) + " " + routes + " " + pluralStringResource(R.plurals.find_routes_more, more, more)
             else stringResource(R.string.find_routes) + " " + routes,

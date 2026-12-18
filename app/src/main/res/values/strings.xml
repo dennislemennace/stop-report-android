@@ -28,4 +28,6 @@
     <string name="find_choose_label">Choose this stop</string>
     <string name="find_chosen">You chose %1$s. Telling the right people about the problem comes next.</string>
     <string name="find_choose_another">Choose another stop</string>
+    <string name="find_stop_code">Stop code %1$s</string>
+    <string name="find_update_location">Update my location</string>
 </resources>
